@@ -9,12 +9,12 @@ from scipy.special import comb
      they enforce the conditions there in. """    
 
 class UAVConstraints:
-    def __init__(self, config_path: str = 'Vehicleparams.yaml'):
-        # Handle config path
+    def __init__(self, config_path: str = None):
+        # Handle config path: default to vehicleparams.yaml at the project root,
+        # found relative to this file so it works from any working directory
         if config_path is None:
-            current_dir = Path(__file__).parent
-            project_root = current_dir.parent
-            config_path = project_root / 'Vehicleparams.yaml'
+            project_root = Path(__file__).resolve().parents[2]
+            config_path = project_root / 'vehicleparams.yaml'
         else:
             config_path = Path(config_path)
         
